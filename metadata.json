@@ -1,0 +1,6 @@
+{
+  "name": "MINYA ETERNAL — المنيا الخالدة",
+  "description": "رحلة سينمائية وتفاعلية عبر الزمن لاكتشاف كنوز الحضارة المصرية في محافظة المنيا، تضم موسوعة موثقة للمواقع الأثرية وخريطة تفاعلية ومحتوى ثنائي اللغة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

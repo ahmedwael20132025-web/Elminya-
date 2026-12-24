@@ -1,0 +1,388 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-obsidian: #0e0d0b;
+  --color-stone-deep: #15120f;
+  --color-stone-surface: #1b1712;
+  --color-umber-line: #2f261c;
+  --color-gold: #c8a252;
+  --color-gold-bright: #e3c47a;
+  --color-gold-muted: #987a3d;
+  --color-sand: #c9b48f;
+  --color-ivory: #f5f0e6;
+  --color-ivory-muted: #b9ae9b;
+
+  --font-display-ar: "Amiri", Georgia, serif;
+  --font-display-en: "Cormorant Garamond", Georgia, serif;
+  --font-body: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  background-color: #0e0d0b;
+  color: #f5f0e6;
+}
+
+html,
+body {
+  background-color: #0e0d0b;
+  color: #f5f0e6;
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+[dir="rtl"] .font-display {
+  font-family: var(--font-display-ar);
+}
+
+[dir="ltr"] .font-display {
+  font-family: var(--font-display-en);
+}
+
+.font-display-ar {
+  font-family: var(--font-display-ar);
+}
+
+.font-display-en {
+  font-family: var(--font-display-en);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cinematic Ken Burns motion for Hero backdrop */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes marqueeScrollLtr {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScrollLtr 42s linear infinite;
+  will-change: transform;
+}
+
+@keyframes marqueeScrollReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marqueeScrollReverse 48s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover,
+.animate-marquee-reverse:hover {
+  animation-play-state: paused;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-float {
+  animation: gentleFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+  }
+  100% {
+    transform: translate3d(220%, 0, 0);
+  }
+}
+
+.animate-gold-sweep {
+  animation: shimmerSweep 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 38s linear infinite;
+  will-change: transform;
+}
+
+.animate-spin-reverse-slow {
+  animation: spinSlow 52s linear infinite reverse;
+  will-change: transform;
+}
+
+@keyframes emberRise {
+  0% {
+    transform: translate3d(0, 16px, 0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(14px, -110px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.animate-ember-rise {
+  animation: emberRise 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes breatheGlow {
+  0%, 100% {
+    opacity: 0.16;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.34;
+    transform: scale(1.06);
+  }
+}
+
+.animate-breathe-glow {
+  animation: breatheGlow 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes markerPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(227, 196, 122, 0.11) 50%,
+    transparent 70%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.card-sheen:hover::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  .animate-ken-burns,
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-float,
+  .animate-gold-sweep,
+  .animate-spin-slow,
+  .animate-spin-reverse-slow,
+  .animate-ember-rise,
+  .animate-breathe-glow {
+    animation: none !important;
+  }
+  .animate-ken-burns {
+    transform: scale(1.02) !important;
+  }
+  .card-sheen::after {
+    display: none;
+  }
+}
+
+/* Custom Leaflet dark archaeological theme */
+.leaflet-container {
+  background: #12100d !important;
+  font-family: var(--font-body) !important;
+}
+
+.leaflet-tile-pane {
+  filter: grayscale(0.65) sepia(0.32) brightness(0.76) contrast(1.08);
+}
+
+.leaflet-control-zoom a {
+  background-color: #171411 !important;
+  color: #e3c47a !important;
+  border-color: #3a2f22 !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #241d15 !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(14, 13, 11, 0.85) !important;
+  color: #a89b87 !important;
+  font-size: 11px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #c8a252 !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #171411 !important;
+  color: #f5f0e6 !important;
+  border: 1px solid #3c3022 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65) !important;
+}
+
+.leaflet-popup-tip {
+  background: #171411 !important;
+  border: 1px solid #3c3022 !important;
+}
+
+.minya-marker {
+  background: transparent;
+  border: none;
+}
+
+.minya-marker-pin {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #c8a252;
+  border: 2px solid #0e0d0b;
+  box-shadow: 0 0 0 3px rgba(200, 162, 82, 0.28), 0 4px 12px rgba(0, 0, 0, 0.7);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+}
+
+.minya-marker-pin.is-active::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid #e3c47a;
+  animation: markerPulse 2s ease-out infinite;
+  pointer-events: none;
+}
+
+.minya-marker-pin:hover,
+.minya-marker-pin.is-active {
+  transform: scale(1.45);
+  background: #f3d792;
+  box-shadow: 0 0 0 5px rgba(227, 196, 122, 0.35), 0 6px 18px rgba(0, 0, 0, 0.85);
+}
+
+.minya-tour-pin {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: #171411;
+  color: #e3c47a;
+  border: 2px solid #c8a252;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, color 0.2s ease;
+}
+
+.minya-tour-pin.is-active {
+  transform: scale(1.22);
+  background: #e3c47a;
+  color: #0e0d0b;
+  border-color: #f5f0e6;
+  box-shadow: 0 0 0 6px rgba(227, 196, 122, 0.35), 0 8px 22px rgba(0, 0, 0, 0.9);
+}
+
+.minya-tour-pin.is-active::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid #e3c47a;
+  animation: markerPulse 2s ease-out infinite;
+  pointer-events: none;
+}
+
+/* Subtle horizontal scrollbar hiding for timeline rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom selection & scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0e0d0b;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a3024;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5a4933;
+}
