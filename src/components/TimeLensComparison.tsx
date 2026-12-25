@@ -20,8 +20,8 @@ const COMPARISON_PAIRS = [
   {
     id: 'coptic-islamic',
     title: { ar: 'التراث القبطي ↔ تراث البهنسا', en: 'Coptic Heritage ↔ El-Bahnasa' },
-    leftImg: REAL_WIKIMEDIA_PHOTOS.deirBersha,
-    leftLabel: { ar: 'دير الأنبا بيشوي · دير البرشا', en: 'Monastery of Anba Bishoi · Deir el-Bersha' },
+    leftImg: REAL_WIKIMEDIA_PHOTOS.deirAdraChurch,
+    leftLabel: { ar: 'كنيسة السيدة العذراء · جبل الطير', en: 'Church of the Virgin Mary · Gabal el-Teir' },
     rightImg: REAL_WIKIMEDIA_PHOTOS.bahnasaOsireion,
     rightLabel: { ar: 'أطلال البهنسا · أوكسيرينخوس', en: 'El-Bahnasa Ruins · Oxyrhynchus' },
     note: {

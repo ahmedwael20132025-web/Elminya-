@@ -34,6 +34,15 @@ const GALLERY_ITEMS = [
     },
   },
   {
+    id: 'gal-gabal-el-teir',
+    src: REAL_WIKIMEDIA_PHOTOS.deirAdraChurch,
+    title: { ar: 'كنيسة السيدة العذراء – دير جبل الطير', en: 'Church of the Virgin Mary — Gabal el-Teir' },
+    caption: {
+      ar: 'صورة حقيقية لكنيسة السيدة العذراء الأثرية بسمالوط على مسار العائلة المقدسة · Wikimedia Commons.',
+      en: 'Real photograph of the historic Church of the Virgin Mary at Gabal el-Teir, Samalut · Wikimedia Commons.',
+    },
+  },
+  {
     id: 'gal-beni-hasan',
     src: REAL_WIKIMEDIA_PHOTOS.beniHasan,
     title: { ar: 'واجهات مقابر بني حسن', en: 'Beni Hasan Rock-Cut Tombs' },

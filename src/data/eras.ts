@@ -119,10 +119,10 @@ export const HISTORICAL_ERAS: HistoricalEra[] = [
         en: 'Living pilgrimage traditions and continuous architectural stewardship',
       },
     ],
-    image: REAL_WIKIMEDIA_PHOTOS.deirBersha,
+    image: REAL_WIKIMEDIA_PHOTOS.deirAdraChurch,
     imageCaption: {
-      ar: 'صورة حقيقية من منطقة دير البرشا التاريخية بالمنيا · Wikimedia Commons',
-      en: 'Real photograph from historic Deir el-Bersha in Minya · Wikimedia Commons',
+      ar: 'صورة حقيقية لكنيسة السيدة العذراء بدير جبل الطير بسمالوط · Wikimedia Commons',
+      en: 'Real photograph of the Church of the Virgin Mary at Deir Gabal el-Teir · Wikimedia Commons',
     },
     bgTone: '#11100e',
     accentHex: '#c9a969',

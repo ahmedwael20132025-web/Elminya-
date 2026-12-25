@@ -533,10 +533,10 @@ export const ARCHAEOLOGICAL_SITES: ArchaeologicalSite[] = [
       lng: 30.8744,
       label: '27.8053° N, 30.8744° E',
     },
-    image: REAL_WIKIMEDIA_PHOTOS.ashmuneinBasilica,
+    image: REAL_WIKIMEDIA_PHOTOS.sheikhIbada,
     imageCaption: {
-      ar: 'صورة حقيقية للأعمدة الأثرية في منطقة مصر الوسطى قرب الشيخ عبادة · Wikimedia Commons',
-      en: 'Real photograph of classical ruins in Middle Egypt near Sheikh ‘Ibada · Wikimedia Commons',
+      ar: 'صورة حقيقية لبقايا المعبد الأثري في الشيخ عبادة (أنطينوبوليس) · Wikimedia Commons',
+      en: 'Real photograph of ancient temple remains at Sheikh ‘Ibada (Antinoopolis) · Wikimedia Commons',
     },
     summary: {
       ar: 'مدينة رومانية مخططة أسسها الإمبراطور هادريان عام 130 م. تكريماً لذكرى أنطينوس، وضمت مسرحاً وأعمدة وكنائس مبكرة.',
@@ -654,10 +654,10 @@ export const ARCHAEOLOGICAL_SITES: ArchaeologicalSite[] = [
       lng: 30.7108,
       label: '28.3097° N, 30.7108° E',
     },
-    image: REAL_WIKIMEDIA_PHOTOS.minyaCorniche,
+    image: REAL_WIKIMEDIA_PHOTOS.deirAdraChurch,
     imageCaption: {
-      ar: 'صورة حقيقية لضفاف النيل في محافظة المنيا · Wikimedia Commons',
-      en: 'Real photograph of the Nile banks in Minya Governorate · Wikimedia Commons',
+      ar: 'صورة حقيقية لكنيسة السيدة العذراء بدير جبل الطير في سمالوط · Wikimedia Commons',
+      en: 'Real photograph of the Church of the Virgin Mary at Deir Gabal el-Teir, Samalut · Wikimedia Commons',
     },
     summary: {
       ar: 'أحد أهم محطات مسار العائلة المقدسة في مصر، وتضم كنيسة أثرية منحوتة في الصخر ترتفع فوق وادي النيل بسمالوط.',
@@ -716,10 +716,10 @@ export const ARCHAEOLOGICAL_SITES: ArchaeologicalSite[] = [
       label: '27.7167° N, 30.8833° E',
       approximate: true,
     },
-    image: REAL_WIKIMEDIA_PHOTOS.deirBersha,
+    image: REAL_WIKIMEDIA_PHOTOS.deirAbuHinnis,
     imageCaption: {
-      ar: 'صورة حقيقية للعمارة الديرية التاريخية في شرق المنيا · Wikimedia Commons',
-      en: 'Real photograph of historic monastic architecture in eastern Minya · Wikimedia Commons',
+      ar: 'صورة حقيقية لمدخل كنيسة القديس يوحنا القصير بدير أبو حنس · Wikimedia Commons',
+      en: 'Real photograph of the entrance of the historic church at Deir Abu Hennis · Wikimedia Commons',
     },
     summary: {
       ar: 'مجمع رهباني ومحاجر جيرية تاريخية تضم كنيسة صخرية مزدانة بجداريات قبطية نادرة شرق النيل.',
@@ -776,10 +776,10 @@ export const ARCHAEOLOGICAL_SITES: ArchaeologicalSite[] = [
       lng: 30.6986,
       label: '28.1917° N, 30.6986° E',
     },
-    image: REAL_WIKIMEDIA_PHOTOS.amarnaStela,
+    image: REAL_WIKIMEDIA_PHOTOS.tahaMenasColumn,
     imageCaption: {
-      ar: 'صورة حقيقية لمنطقة ومحيط آثار المنيا التاريخية · Wikimedia Commons',
-      en: 'Real photograph from historic Minya archaeological landscapes · Wikimedia Commons',
+      ar: 'صورة حقيقية للعمود التاريخي في قرية طحا الأعمدة بالمنيا · Wikimedia Commons',
+      en: 'Real photograph of the historic Saint Menas column at Taha el-Amida, Minya · Wikimedia Commons',
     },
     summary: {
       ar: 'منطقة وقرية تاريخية موثقة ضمن خريطة محافظة المنيا، تعكس التواصل الزراعي والسكاني العريق في مصر الوسطى.',

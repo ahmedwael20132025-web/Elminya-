@@ -8,7 +8,7 @@ import { SafeImage } from './SafeImage';
 const INTRO_SLIDES = [
   {
     src: REAL_WIKIMEDIA_PHOTOS.minyaCorniche,
-    label: { ar: 'كورنيش النيل · المنيا', en: 'Minya Nile Corniche' },
+    label: { ar: 'كورنيش النيل · عروس الصعيد', en: 'Minya Nile Corniche' },
     num: '01',
   },
   {
@@ -18,36 +18,48 @@ const INTRO_SLIDES = [
   },
   {
     src: REAL_WIKIMEDIA_PHOTOS.amarnaTemple,
-    label: { ar: 'تل العمارنة · أخت آتون', en: 'Tell el-Amarna' },
+    label: { ar: 'تل العمارنة · أخت آتون', en: 'Tell el-Amarna · Akhetaten' },
     num: '03',
   },
   {
     src: REAL_WIKIMEDIA_PHOTOS.tunaPetosiris,
-    label: { ar: 'تونا الجبل · بيتوزيريس', en: 'Tuna el-Gebel' },
+    label: { ar: 'تونا الجبل · مقبرة بيتوزيريس', en: 'Tuna el-Gebel · Petosiris' },
     num: '04',
   },
   {
-    src: REAL_WIKIMEDIA_PHOTOS.akhenatenMuseum,
-    label: { ar: 'متحف إخناتون (آتون)', en: 'Akhenaten Museum' },
+    src: REAL_WIKIMEDIA_PHOTOS.deirAdraChurch,
+    label: { ar: 'كنيسة السيدة العذراء · جبل الطير', en: 'Church of the Virgin Mary · Gabal el-Teir' },
     num: '05',
+  },
+  {
+    src: REAL_WIKIMEDIA_PHOTOS.akhenatenMuseum,
+    label: { ar: 'متحف إخناتون (آتون)', en: 'Akhenaten (Aten) Museum' },
+    num: '06',
   },
 ];
 
 // Lightweight static ember positions (pure CSS transform/opacity — zero JS frame loop)
 const INTRO_EMBERS = [
-  { left: '12%', bottom: '18%', delay: '0s', dur: '7.2s', size: 3 },
-  { left: '24%', bottom: '28%', delay: '0.8s', dur: '6.5s', size: 2 },
-  { left: '38%', bottom: '14%', delay: '1.5s', dur: '8.0s', size: 3 },
-  { left: '62%', bottom: '22%', delay: '0.4s', dur: '7.0s', size: 2 },
-  { left: '76%', bottom: '16%', delay: '1.9s', dur: '8.4s', size: 3 },
-  { left: '86%', bottom: '30%', delay: '1.1s', dur: '6.8s', size: 2 },
-  { left: '49%', bottom: '12%', delay: '2.2s', dur: '7.6s', size: 2 },
-  { left: '30%', bottom: '35%', delay: '2.6s', dur: '8.2s', size: 2 },
+  { left: '8%', bottom: '16%', delay: '0s', dur: '7.4s', size: 2 },
+  { left: '16%', bottom: '28%', delay: '0.9s', dur: '6.6s', size: 3 },
+  { left: '24%', bottom: '12%', delay: '1.6s', dur: '8.2s', size: 2 },
+  { left: '33%', bottom: '32%', delay: '0.3s', dur: '7.8s', size: 2 },
+  { left: '41%', bottom: '15%', delay: '2.1s', dur: '8.5s', size: 3 },
+  { left: '48%', bottom: '24%', delay: '1.2s', dur: '6.9s', size: 2 },
+  { left: '54%', bottom: '11%', delay: '2.6s', dur: '7.7s', size: 2 },
+  { left: '61%', bottom: '26%', delay: '0.5s', dur: '7.1s', size: 3 },
+  { left: '69%', bottom: '17%', delay: '1.8s', dur: '8.4s', size: 2 },
+  { left: '77%', bottom: '29%', delay: '0.7s', dur: '6.7s', size: 3 },
+  { left: '85%', bottom: '14%', delay: '2.3s', dur: '7.9s', size: 2 },
+  { left: '92%', bottom: '25%', delay: '1.4s', dur: '7.3s', size: 2 },
 ];
 
-const SHOW_DURATION_MS = 5200;
-const GATE_PART_MS = 1100;
-const SLIDE_INTERVAL_MS = 980;
+// Degree tick angles for the outer royal celestial astrolabe ring
+const OUTER_TICKS = Array.from({ length: 36 }, (_, i) => i * 10);
+
+const SHOW_DURATION_MS = 6600;
+const GATE_PART_MS = 1250;
+const SLIDE_INTERVAL_MS = 1080;
 
 export const OpeningCurtain: React.FC = () => {
   const { lang, t } = useApp();
@@ -121,60 +133,100 @@ export const OpeningCurtain: React.FC = () => {
         isParting ? 'pointer-events-none' : ''
       }`}
     >
-      {/* Left & Right Obsidian Stone Temple Gates — pure GPU translateX */}
+      {/* Left Royal Obsidian & Gilded Relief Gate */}
       <motion.div
         initial={false}
         animate={{ x: isParting ? '-100%' : '0%' }}
-        transition={{ duration: 1.05, ease: [0.76, 0, 0.24, 1] }}
+        transition={{ duration: 1.18, ease: [0.76, 0, 0.24, 1] }}
         style={{ willChange: 'transform' }}
-        className="absolute inset-y-0 left-0 w-1/2 bg-[#0a0908] border-r border-[#c8a252]/45"
+        className="absolute inset-y-0 left-0 w-1/2 bg-[#090807] border-r border-[#e3c47a]/60 overflow-hidden"
       >
+        {/* Fluted architectural stone relief stripes */}
         <div
-          className="absolute inset-0 opacity-30"
+          className="absolute inset-0 opacity-22"
           style={{
-            background:
-              'radial-gradient(circle at 100% 50%, rgba(200,162,82,0.18), transparent 55%)',
+            backgroundImage:
+              'repeating-linear-gradient(90deg, transparent 0px, transparent 58px, rgba(200,162,82,0.16) 59px, transparent 60px)',
           }}
         />
+        {/* Warm central sanctuary sheen */}
+        <div
+          className="absolute inset-0 opacity-40"
+          style={{
+            background:
+              'radial-gradient(circle at 100% 50%, rgba(227,196,122,0.22), rgba(200,162,82,0.05) 45%, transparent 72%)',
+          }}
+        />
+        {/* Inner double-gilded edge trim */}
+        <div className="absolute inset-y-0 right-2.5 w-px bg-gradient-to-b from-transparent via-[#c8a252]/45 to-transparent" />
+        {/* Left half of the royal diamond seal clasp */}
+        <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/2 w-12 h-12 border border-[#e3c47a]/45 rotate-45 opacity-45" />
       </motion.div>
+
+      {/* Right Royal Obsidian & Gilded Relief Gate */}
       <motion.div
         initial={false}
         animate={{ x: isParting ? '100%' : '0%' }}
-        transition={{ duration: 1.05, ease: [0.76, 0, 0.24, 1] }}
+        transition={{ duration: 1.18, ease: [0.76, 0, 0.24, 1] }}
         style={{ willChange: 'transform' }}
-        className="absolute inset-y-0 right-0 w-1/2 bg-[#0a0908] border-l border-[#c8a252]/45"
+        className="absolute inset-y-0 right-0 w-1/2 bg-[#090807] border-l border-[#e3c47a]/60 overflow-hidden"
       >
         <div
-          className="absolute inset-0 opacity-30"
+          className="absolute inset-0 opacity-22"
           style={{
-            background:
-              'radial-gradient(circle at 0% 50%, rgba(200,162,82,0.18), transparent 55%)',
+            backgroundImage:
+              'repeating-linear-gradient(90deg, transparent 0px, transparent 58px, rgba(200,162,82,0.16) 59px, transparent 60px)',
           }}
         />
+        <div
+          className="absolute inset-0 opacity-40"
+          style={{
+            background:
+              'radial-gradient(circle at 0% 50%, rgba(227,196,122,0.22), rgba(200,162,82,0.05) 45%, transparent 72%)',
+          }}
+        />
+        <div className="absolute inset-y-0 left-2.5 w-px bg-gradient-to-b from-transparent via-[#c8a252]/45 to-transparent" />
+        <div className="absolute top-1/2 left-0 -translate-y-1/2 -translate-x-1/2 w-12 h-12 border border-[#e3c47a]/45 rotate-45 opacity-45" />
       </motion.div>
 
-      {/* Center Multi-Stage Cinema Opening */}
+      {/* Golden Seam Rift Flash as the massive gates unlock and part */}
+      <motion.div
+        initial={false}
+        animate={{
+          opacity: isParting ? [0, 0.95, 0] : 0,
+          scaleX: isParting ? [0.4, 2.2, 6] : 0.4,
+        }}
+        transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
+        style={{ willChange: 'transform, opacity' }}
+        className="pointer-events-none fixed inset-y-0 left-1/2 -translate-x-1/2 w-14 bg-gradient-to-r from-transparent via-[#f3d792]/85 to-transparent"
+      />
+
+      {/* Center Multi-Stage Royal Cinema Opening */}
       <motion.div
         initial={false}
         animate={{
           opacity: isParting ? 0 : 1,
-          scale: isParting ? 1.08 : 1,
+          scale: isParting ? 1.1 : 1,
         }}
-        transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.78, ease: [0.16, 1, 0.3, 1] }}
         style={{ willChange: 'transform, opacity' }}
         className="absolute inset-0 flex flex-col items-center justify-center px-6"
       >
-        {/* Subtle Corner Architectural Brackets */}
+        {/* Outer & Inner Royal Architectural Filigree Frame */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 0.55, scale: 1 }}
-          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-          className="pointer-events-none absolute inset-5 sm:inset-8 md:inset-12 border border-[#c8a252]/20"
+          initial={{ opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 0.7, scale: 1 }}
+          transition={{ duration: 1.25, ease: [0.16, 1, 0.3, 1] }}
+          className="pointer-events-none absolute inset-4 sm:inset-7 md:inset-11 border border-[#c8a252]/25"
         >
-          <span className="absolute -top-px -left-px w-6 h-6 border-t-2 border-l-2 border-[#e3c47a]" />
-          <span className="absolute -top-px -right-px w-6 h-6 border-t-2 border-r-2 border-[#e3c47a]" />
-          <span className="absolute -bottom-px -left-px w-6 h-6 border-b-2 border-l-2 border-[#e3c47a]" />
-          <span className="absolute -bottom-px -right-px w-6 h-6 border-b-2 border-r-2 border-[#e3c47a]" />
+          <div className="absolute inset-1.5 border border-[#c8a252]/12" />
+          {/* Corner Brackets + Gold Diamond Nodes */}
+          <span className="absolute -top-px -left-px w-8 h-8 border-t-2 border-l-2 border-[#e3c47a]" />
+          <span className="absolute -top-px -right-px w-8 h-8 border-t-2 border-r-2 border-[#e3c47a]" />
+          <span className="absolute -bottom-px -left-px w-8 h-8 border-b-2 border-l-2 border-[#e3c47a]" />
+          <span className="absolute -bottom-px -right-px w-8 h-8 border-b-2 border-r-2 border-[#e3c47a]" />
+          <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#e3c47a] rotate-45" />
+          <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#e3c47a] rotate-45" />
         </motion.div>
 
         {/* Rising Pure-CSS Golden Dust Motes */}
@@ -182,7 +234,7 @@ export const OpeningCurtain: React.FC = () => {
           {INTRO_EMBERS.map((e, i) => (
             <span
               key={i}
-              className="absolute rounded-full bg-[#e3c47a] animate-ember-rise"
+              className="absolute rounded-full bg-[#f0d388] animate-ember-rise"
               style={{
                 left: e.left,
                 bottom: e.bottom,
@@ -195,66 +247,99 @@ export const OpeningCurtain: React.FC = () => {
           ))}
         </div>
 
-        {/* Expanding Horizon Light Beam */}
+        {/* Expanding Horizon & Vertical Cross Light Beams */}
         <motion.div
           initial={{ scaleX: 0, opacity: 0 }}
-          animate={{ scaleX: 1, opacity: [0, 0.9, 0.4] }}
-          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+          animate={{ scaleX: 1, opacity: [0, 0.95, 0.35] }}
+          transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
           style={{ willChange: 'transform, opacity' }}
-          className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-gradient-to-r from-transparent via-[#e3c47a] to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-gradient-to-r from-transparent via-[#f3d792] to-transparent"
+        />
+        <motion.div
+          initial={{ scaleY: 0, opacity: 0 }}
+          animate={{ scaleY: 1, opacity: [0, 0.65, 0.2] }}
+          transition={{ duration: 1.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          style={{ willChange: 'transform, opacity' }}
+          className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-gradient-to-b from-transparent via-[#e3c47a] to-transparent"
         />
 
-        {/* Breathing Golden Aura */}
+        {/* Breathing Royal Golden Aura */}
         <div
-          className="pointer-events-none absolute w-[420px] h-[420px] md:w-[640px] md:h-[640px] rounded-full animate-breathe-glow"
+          className="pointer-events-none absolute w-[460px] h-[460px] md:w-[700px] md:h-[700px] rounded-full animate-breathe-glow"
           style={{
             background:
-              'radial-gradient(circle, rgba(227,196,122,0.34) 0%, rgba(200,162,82,0.1) 46%, transparent 72%)',
+              'radial-gradient(circle, rgba(227,196,122,0.36) 0%, rgba(200,162,82,0.12) 44%, transparent 72%)',
           }}
         />
 
-        {/* Diagonal Light Sweep Across Opening */}
+        {/* Diagonal Gold Shimmer Sweep */}
         <div
-          className="pointer-events-none absolute inset-y-0 w-1/3 animate-gold-sweep opacity-35"
+          className="pointer-events-none absolute inset-y-0 w-1/3 animate-gold-sweep opacity-40"
           style={{
             background:
-              'linear-gradient(105deg, transparent 0%, rgba(227,196,122,0.22) 50%, transparent 100%)',
+              'linear-gradient(105deg, transparent 0%, rgba(243,215,146,0.24) 50%, transparent 100%)',
           }}
         />
 
-        {/* Twin Counter-Rotating Astrolabe Rings + Smooth Crossfading Diamond Photo Portal */}
-        <div className="relative w-52 h-52 sm:w-64 sm:h-64 md:w-72 md:h-72 flex items-center justify-center mb-6">
-          {/* Outer Clockwise Ring (pure CSS spin — zero JS cost) */}
+        {/* Triple Concentric Celestial Astrolabe Rings + Double-Framed Diamond Portal */}
+        <div className="relative w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 flex items-center justify-center mb-6">
+          {/* Outer Clockwise Royal Degree Ring */}
           <svg
-            viewBox="0 0 260 260"
+            viewBox="0 0 280 280"
             fill="none"
             className="absolute inset-0 w-full h-full text-[#e3c47a] animate-spin-slow"
           >
-            <circle cx="130" cy="130" r="124" stroke="currentColor" strokeWidth="0.9" strokeDasharray="6 8" opacity="0.65" />
-            <circle cx="130" cy="130" r="110" stroke="currentColor" strokeWidth="0.5" opacity="0.4" />
-            <polygon points="130,6 135,16 125,16" fill="currentColor" opacity="0.9" />
-            <polygon points="130,254 135,244 125,244" fill="currentColor" opacity="0.9" />
+            <circle cx="140" cy="140" r="134" stroke="currentColor" strokeWidth="0.8" opacity="0.5" />
+            <circle cx="140" cy="140" r="126" stroke="currentColor" strokeWidth="0.5" strokeDasharray="4 7" opacity="0.45" />
+            {OUTER_TICKS.map((deg) => (
+              <line
+                key={deg}
+                x1="140"
+                y1={deg % 30 === 0 ? '4' : '9'}
+                x2="140"
+                y2="16"
+                stroke="currentColor"
+                strokeWidth={deg % 30 === 0 ? '1.3' : '0.6'}
+                opacity={deg % 30 === 0 ? '0.9' : '0.42'}
+                transform={`rotate(${deg} 140 140)`}
+              />
+            ))}
+            <polygon points="140,2 145,12 135,12" fill="currentColor" opacity="0.95" />
+            <polygon points="140,278 145,268 135,268" fill="currentColor" opacity="0.95" />
           </svg>
 
-          {/* Inner Counter-Clockwise Ring */}
+          {/* Middle Counter-Clockwise Solar Compass Ring */}
           <svg
             viewBox="0 0 260 260"
             fill="none"
-            className="absolute inset-3 w-[calc(100%-24px)] h-[calc(100%-24px)] text-[#c8a252] animate-spin-reverse-slow"
+            className="absolute inset-4 w-[calc(100%-32px)] h-[calc(100%-32px)] text-[#c8a252] animate-spin-reverse-slow"
           >
-            <circle cx="130" cy="130" r="114" stroke="currentColor" strokeWidth="0.7" strokeDasharray="2 7" opacity="0.55" />
-            <circle cx="130" cy="130" r="96" stroke="currentColor" strokeWidth="0.6" opacity="0.4" />
+            <circle cx="130" cy="130" r="122" stroke="currentColor" strokeWidth="0.85" strokeDasharray="10 6 2 6" opacity="0.65" />
+            <circle cx="130" cy="130" r="108" stroke="currentColor" strokeWidth="0.55" opacity="0.42" />
+            <polygon points="130,6 135,16 125,16" fill="currentColor" opacity="0.85" />
+            <polygon points="254,130 244,135 244,125" fill="currentColor" opacity="0.85" />
+            <polygon points="130,254 135,244 125,244" fill="currentColor" opacity="0.85" />
+            <polygon points="6,130 16,135 16,125" fill="currentColor" opacity="0.85" />
           </svg>
 
-          {/* Diamond Aperture — All 5 images mounted once & crossfaded via GPU opacity only */}
+          {/* Inner Static Beveled Diamond Halo */}
           <motion.div
-            initial={{ scale: 0.2, rotate: 45, opacity: 0 }}
-            animate={{ scale: 1, rotate: 45, opacity: 1 }}
-            transition={{ duration: 0.95, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ scale: 0.4, rotate: 0, opacity: 0 }}
+            animate={{ scale: 1, rotate: 45, opacity: 0.65 }}
+            transition={{ duration: 1.15, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             style={{ willChange: 'transform, opacity' }}
-            className="relative w-32 h-32 sm:w-36 sm:h-36 md:w-44 md:h-44 overflow-hidden border border-[#e3c47a] bg-[#1a1611]"
+            className="absolute w-36 h-36 sm:w-44 sm:h-44 md:w-52 md:h-52 border border-[#e3c47a]/55"
+          />
+
+          {/* Diamond Photo Portal — All 6 verified photos pre-mounted & GPU crossfaded */}
+          <motion.div
+            initial={{ scale: 0.18, rotate: 45, opacity: 0 }}
+            animate={{ scale: 1, rotate: 45, opacity: 1 }}
+            transition={{ duration: 1.05, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            style={{ willChange: 'transform, opacity' }}
+            className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 overflow-hidden border-2 border-[#e3c47a] bg-[#15120f] shadow-[0_0_55px_rgba(227,196,122,0.28)]"
           >
-            <div className="absolute -inset-9 -rotate-45">
+            <div className="absolute -inset-11 -rotate-45">
               {INTRO_SLIDES.map((slide, idx) => {
                 const active = idx === slideIdx;
                 return (
@@ -262,9 +347,9 @@ export const OpeningCurtain: React.FC = () => {
                     key={slide.num}
                     style={{
                       opacity: active ? 1 : 0,
-                      transform: active ? 'scale(1.04)' : 'scale(1.16)',
+                      transform: active ? 'scale(1.03)' : 'scale(1.16)',
                       transition:
-                        'opacity 0.65s ease-out, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1)',
+                        'opacity 0.68s ease-out, transform 1.25s cubic-bezier(0.16, 1, 0.3, 1)',
                       willChange: 'opacity, transform',
                     }}
                     className="absolute inset-0"
@@ -278,7 +363,7 @@ export const OpeningCurtain: React.FC = () => {
                   </div>
                 );
               })}
-              <div className="absolute inset-0 bg-[#0e0d0b]/18 pointer-events-none" />
+              <div className="absolute inset-0 bg-[#0e0d0b]/16 pointer-events-none" />
             </div>
           </motion.div>
         </div>
@@ -288,52 +373,64 @@ export const OpeningCurtain: React.FC = () => {
           <AnimatePresence mode="wait">
             <motion.p
               key={currentSlide.num}
-              initial={{ opacity: 0, y: 6 }}
+              initial={{ opacity: 0, y: 7 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="text-xs tracking-[0.2em] text-[#e3c47a] tabular-nums"
+              exit={{ opacity: 0, y: -7 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="text-[11px] sm:text-xs tracking-[0.18em] text-[#e3c47a] tabular-nums text-center"
             >
               {currentSlide.num} / {String(INTRO_SLIDES.length).padStart(2, '0')} · {currentSlide.label[lang]}
             </motion.p>
           </AnimatePresence>
         </div>
 
-        {/* Kinetic Masked Title Reveal */}
+        {/* Kinetic Masked Title Reveal with Royal Gold Gradient */}
         <div className="overflow-hidden">
           <motion.h2
-            initial={{ y: '105%', opacity: 0 }}
+            initial={{ y: '108%', opacity: 0 }}
             animate={{ y: '0%', opacity: 1 }}
-            transition={{ duration: 0.9, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.95, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
             style={{ willChange: 'transform, opacity' }}
-            className="font-display text-4xl sm:text-5xl md:text-7xl font-bold text-[#f5f0e6] tracking-wide"
+            className="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-wide bg-gradient-to-b from-[#fff7e2] via-[#e9cc84] to-[#b58d3d] bg-clip-text text-transparent pb-1"
           >
             {t('المنيا الخالدة', 'MINYA ETERNAL')}
           </motion.h2>
         </div>
 
-        <div className="overflow-hidden mt-2.5">
+        {/* Ornate Expanding Diamond Divider */}
+        <motion.div
+          initial={{ scaleX: 0, opacity: 0 }}
+          animate={{ scaleX: 1, opacity: 1 }}
+          transition={{ duration: 0.85, delay: 0.58, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-2.5 flex items-center justify-center gap-3 w-52 sm:w-72"
+        >
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#e3c47a]" />
+          <span className="w-2 h-2 border border-[#e3c47a] bg-[#e3c47a]/30 rotate-45 shrink-0" />
+          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#e3c47a]" />
+        </motion.div>
+
+        <div className="overflow-hidden mt-3">
           <motion.p
             initial={{ y: '105%', opacity: 0 }}
-            animate={{ y: '0%', opacity: 0.9 }}
-            transition={{ duration: 0.85, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="text-xs sm:text-sm md:text-base text-[#c9b48f] text-center"
+            animate={{ y: '0%', opacity: 0.92 }}
+            transition={{ duration: 0.85, delay: 0.72, ease: [0.16, 1, 0.3, 1] }}
+            className="text-xs sm:text-sm md:text-base text-[#d5c19c] text-center"
           >
             {t(
-              'عروس الصعيد · رحلة سينمائية عبر 5000 عام من الحضارة',
-              'Bride of Upper Egypt · A 5,000-Year Cinematic Journey'
+              'عروس الصعيد · رحلة ملكية عبر 5000 عام من الحضارة',
+              'Bride of Upper Egypt · A Royal Journey Through 5,000 Years'
             )}
           </motion.p>
         </div>
 
         {/* Golden Progress Track Synchronized to Full Intro */}
-        <div className="mt-7 w-48 sm:w-64 h-[2px] bg-[#2a221a] overflow-hidden rounded-full">
+        <div className="mt-7 w-52 sm:w-72 h-[2px] bg-[#2a221a] overflow-hidden rounded-full">
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: SHOW_DURATION_MS / 1000, ease: 'linear' }}
             style={{ transformOrigin: lang === 'ar' ? 'right' : 'left', willChange: 'transform' }}
-            className="h-full w-full bg-gradient-to-r from-[#987a3d] via-[#e3c47a] to-[#f5f0e6]"
+            className="h-full w-full bg-gradient-to-r from-[#987a3d] via-[#f3d792] to-[#fff4d6]"
           />
         </div>
 
@@ -344,7 +441,7 @@ export const OpeningCurtain: React.FC = () => {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.9 }}
           onClick={skipIntro}
-          className="mt-6 px-5 py-2 text-xs text-[#c9b48f] hover:text-[#f5f0e6] border border-[#3a2f22] hover:border-[#e3c47a] bg-[#0e0d0b]/50 rounded transition-colors cursor-pointer"
+          className="mt-6 px-6 py-2 text-xs text-[#d5c19c] hover:text-[#fff7e2] border border-[#3f3325] hover:border-[#e3c47a] bg-[#0e0d0b]/60 rounded transition-colors cursor-pointer"
         >
           {t('دخول فوري للمعرض', 'Skip Intro')}
         </motion.button>

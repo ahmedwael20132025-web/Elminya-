@@ -30,6 +30,14 @@ export const REAL_WIKIMEDIA_PHOTOS = {
     'https://commons.wikimedia.org/wiki/Special:FilePath/MallawiMuseum.jpg?width=1400',
   akhenatenMuseum:
     'https://commons.wikimedia.org/wiki/Special:FilePath/Akhenaten_museum_in_Minya_-_Egypt.jpg?width=1400',
+  deirAdraChurch:
+    'https://commons.wikimedia.org/wiki/Special:FilePath/DeirAdraChurch.jpg?width=1400',
+  deirAbuHinnis:
+    'https://commons.wikimedia.org/wiki/Special:FilePath/DeirAbuHinnisChurch.jpg?width=1400',
+  sheikhIbada:
+    'https://commons.wikimedia.org/wiki/Special:FilePath/SheikhAbadaTempleRamses3.jpg?width=1400',
+  tahaMenasColumn:
+    'https://commons.wikimedia.org/wiki/Special:FilePath/TahaMenasColumn.jpg?width=1400',
 } as const;
 
 export const HERITAGE_ASSETS = {
@@ -60,4 +68,8 @@ export const REAL_PHOTO_FALLBACK_MAP: Record<string, string> = {
   [REAL_WIKIMEDIA_PHOTOS.zawyetPyramid]: HERITAGE_ASSETS.islamicBahnasa,
   [REAL_WIKIMEDIA_PHOTOS.mallawiMuseum]: HERITAGE_ASSETS.museumNile,
   [REAL_WIKIMEDIA_PHOTOS.akhenatenMuseum]: HERITAGE_ASSETS.museumNile,
+  [REAL_WIKIMEDIA_PHOTOS.deirAdraChurch]: HERITAGE_ASSETS.copticMonastery,
+  [REAL_WIKIMEDIA_PHOTOS.deirAbuHinnis]: HERITAGE_ASSETS.copticMonastery,
+  [REAL_WIKIMEDIA_PHOTOS.sheikhIbada]: HERITAGE_ASSETS.grecoRomanTemple,
+  [REAL_WIKIMEDIA_PHOTOS.tahaMenasColumn]: HERITAGE_ASSETS.grecoRomanTemple,
 };
